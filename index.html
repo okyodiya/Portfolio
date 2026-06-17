@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yodi Wicahyo Alwiono — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f7f6f2;
+    --accent: #3a5bd9;
+    --accent-light: #e8edff;
+    --mid: #6b7280;
+    --line: #e2e0da;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(247,246,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo { font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--mid); font-size: 0.875rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 24px; height: 2px; background: var(--accent);
+  }
+  h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    color: var(--mid);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block; padding: 0.75rem 1.75rem;
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; border-radius: 6px; transition: all .2s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #2d4bc7; transform: translateY(-1px); }
+  .btn-ghost { border: 1.5px solid var(--ink); color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+
+  .hero-stats {
+    display: flex; flex-direction: column; gap: 2rem;
+    align-items: flex-start;
+  }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    width: 100%;
+  }
+  .stat-number { font-family: 'Lora', serif; font-size: 3rem; font-weight: 600; line-height: 1; color: var(--ink); }
+  .stat-label { color: var(--mid); font-size: 0.85rem; margin-top: 0.25rem; }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; }
+
+  .badge-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .badge {
+    background: var(--accent-light); color: var(--accent);
+    font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+  }
+
+  /* SECTIONS */
+  section { max-width: 1200px; margin: 0 auto; padding: 6rem 3rem; }
+  .section-label {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 3rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+  h2 {
+    font-family: 'Lora', serif; font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+    font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1rem;
+  }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0.5rem; bottom: 0;
+    width: 2px; background: var(--line);
+  }
+  .timeline-item { position: relative; margin-bottom: 3.5rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2.35rem; top: 0.35rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--paper);
+    box-shadow: 0 0 0 3px var(--accent-light);
+  }
+  .timeline-meta {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;
+  }
+  .timeline-company { font-weight: 700; font-size: 1rem; }
+  .timeline-role { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .timeline-date {
+    font-size: 0.8rem; color: var(--mid);
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 600; white-space: nowrap;
+  }
+  .timeline-list { list-style: none; }
+  .timeline-list li {
+    position: relative; padding-left: 1.25rem;
+    color: var(--mid); font-size: 0.9rem; margin-bottom: 0.4rem;
+  }
+  .timeline-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: 12px; padding: 1.75rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-icon { font-size: 1.75rem; margin-bottom: 1rem; }
+  .skill-title { font-weight: 700; margin-bottom: 0.75rem; font-size: 0.95rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    font-size: 0.75rem; padding: 0.25rem 0.6rem;
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 4px; color: var(--mid);
+  }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+  .cert-item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 1rem 1.25rem; background: var(--white);
+    border: 1px solid var(--line); border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .cert-icon { color: var(--accent); font-size: 1rem; margin-top: 0.1rem; flex-shrink: 0; }
+  .cert-name { font-weight: 600; color: var(--ink); }
+  .cert-source { color: var(--mid); font-size: 0.78rem; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--ink); color: var(--white);
+    border-radius: 20px; padding: 5rem 3rem;
+    text-align: center;
+  }
+  .contact-section h2 { color: var(--white); margin-bottom: 1rem; }
+  .contact-section p { color: rgba(255,255,255,0.6); margin-bottom: 2.5rem; }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.5rem; border-radius: 8px;
+    text-decoration: none; font-size: 0.875rem; font-weight: 600;
+    border: 1.5px solid rgba(255,255,255,0.2); color: var(--white);
+    transition: all .2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
+
+  footer {
+    text-align: center; padding: 2rem;
+    color: var(--mid); font-size: 0.8rem;
+  }
+
+  /* DIVIDER */
+  .full-divider { border: none; border-top: 1px solid var(--line); margin: 0; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .contact-section { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">YWA</div>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#certifications">Sertifikat</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div>
+    <div class="hero-eyebrow">Portfolio</div>
+    <h1>Yodi <em>Wicahyo</em> Alwiono</h1>
+    <p class="hero-desc">Lulusan D4 Sistem Informasi Bisnis Politeknik Negeri Malang dengan latar belakang pengelolaan data, analisis, dan teknologi informasi. Siap berkontribusi di lingkungan kolaboratif dan profesional.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">Lihat Pengalaman</a>
+      <a href="#contact" class="btn btn-ghost">Hubungi Saya</a>
+    </div>
+    <div class="badge-row">
+      <span class="badge">Data Analysis</span>
+      <span class="badge">Web Development</span>
+      <span class="badge">Business IS</span>
+      <span class="badge">Laravel</span>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-number">3,29</div>
+        <div class="stat-label">IPK / 4,00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">20+</div>
+        <div class="stat-label">Sertifikat</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="font-size:2rem">D4 Sistem Informasi Bisnis</div>
+      <div class="stat-label">Politeknik Negeri Malang · 2020 – 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="font-size:1.5rem">Malang, Indonesia</div>
+      <div class="stat-label">📍 Tersedia untuk peluang baru</div>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Pengalaman Kerja</div>
+  <h2>Perjalanan Profesional</h2>
+  <div style="margin-bottom:3rem;"></div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <div>
+          <div class="timeline-company">Resto Nasi Jeruk Alani</div>
+          <div class="timeline-role">Outlet Crew</div>
+        </div>
+        <span class="timeline-date">Okt 2025 – Mei 2026</span>
+      </div>
+      <ul class="timeline-list">
+        <li>Menangani proses persiapan, pengolahan, dan penyajian makanan (kitchen & nasi) sesuai standar kebersihan dan kualitas resto.</li>
+        <li>Melakukan plating, pengemasan, dan pengaturan alur pesanan agar pesanan tepat, rapi, dan cepat sampai ke pelanggan.</li>
+        <li>Melayani transaksi pembayaran di kasir, mengoperasikan sistem POS, serta memastikan keakuratan penjualan.</li>
+        <li>Memberikan pelayanan pelanggan yang ramah dan bekerja sama dengan tim untuk kelancaran operasional outlet.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <div>
+          <div class="timeline-company">Politeknik Negeri Malang</div>
+          <div class="timeline-role">MBKM Kewirausahaan</div>
+        </div>
+        <span class="timeline-date">Agu – Des 2023</span>
+      </div>
+      <ul class="timeline-list">
+        <li>Mengembangkan dan meluncurkan produk healthy food berbasis yogurt dengan strategi pemasaran media sosial.</li>
+        <li>Bekerja sama dalam tim 4 orang bersama mentor bisnis untuk mengoptimalkan kualitas produk dan pemasaran.</li>
+        <li>Membuat dan mengelola akun Instagram & WhatsApp bisnis melalui konten kreatif dan interaksi pelanggan.</li>
+        <li>Mengimplementasikan sistem pencatatan keuangan sederhana dan menghitung margin keuntungan via Excel.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <div>
+          <div class="timeline-company">PT Telkom Akses Indonesia</div>
+          <div class="timeline-role">Magang — Kelola Layanan Infrastruktur Jaringan</div>
+        </div>
+        <span class="timeline-date">Jun – Nov 2018</span>
+      </div>
+      <ul class="timeline-list">
+        <li>Memastikan keamanan jaringan dengan mengembangkan akses jaringan dan melakukan evaluasi.</li>
+        <li>Mempertahankan kinerja jaringan yang optimal dengan melakukan pemantauan dan analisis jaringan.</li>
+        <li>Berpartisipasi dalam implementasi keamanan jaringan.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <div>
+          <div class="timeline-company">PANTARLIH – KPU Kota Malang</div>
+          <div class="timeline-role">Anggota Panitia Pemutakhiran Data Pemilih</div>
+        </div>
+        <span class="timeline-date">Feb – Mar 2023</span>
+      </div>
+      <ul class="timeline-list">
+        <li>Pendataan dan verifikasi data pemilih secara langsung di lapangan sesuai prosedur KPU.</li>
+        <li>Kunjungan door-to-door untuk memastikan akurasi Data Pemilih Tetap (DPT).</li>
+        <li>Mengelola dan memperbarui data menggunakan formulir fisik & aplikasi digital.</li>
+        <li>Berkoordinasi dengan tim internal dan pihak kelurahan untuk kelancaran verifikasi data.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Keahlian</div>
+  <h2>Yang Bisa Saya Lakukan</h2>
+  <div style="margin-bottom:2.5rem;"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <div class="skill-title">Programming & Web</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PHP</span><span class="skill-tag">Java</span><span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Laravel</span>
+        <span class="skill-tag">C++</span><span class="skill-tag">Python</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-title">Data & Business Analysis</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Power BI</span><span class="skill-tag">Google Data Studio</span>
+        <span class="skill-tag">Microsoft Excel</span><span class="skill-tag">SQL</span>
+        <span class="skill-tag">Data Visualization</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-title">Design & Editing</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span><span class="skill-tag">Canva</span><span class="skill-tag">CapCut</span>
+        <span class="skill-tag">WordPress</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-title">Produktivitas & Kolaborasi</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Google Workspace</span><span class="skill-tag">Microsoft Office</span>
+        <span class="skill-tag">Google Ads</span><span class="skill-tag">Dokumentasi Proyek</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Teliti</span><span class="skill-tag">Manajemen Waktu</span>
+        <span class="skill-tag">Adaptif</span><span class="skill-tag">Komunikatif</span>
+        <span class="skill-tag">Konsisten</span><span class="skill-tag">Berorientasi Target</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-title">Bahasa</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Indonesia (Native)</span><span class="skill-tag">English (Intermediate)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Pelatihan & Sertifikat</div>
+  <h2>Komitmen Belajar</h2>
+  <div style="margin-bottom:2.5rem;"></div>
+  <div class="certs-grid">
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Business Analysis & Process Management</div><div class="cert-source">Coursera · Nov 2024</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Introduction to Data Analysis using Excel</div><div class="cert-source">Coursera · Nov 2024</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Build a Full Website using WordPress</div><div class="cert-source">Coursera · Nov 2024</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Google Ads for Beginners</div><div class="cert-source">Coursera · Nov 2024</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Pembuatan Aplikasi Mobile Berbasis Database</div><div class="cert-source">LSP P1 POLINEMA · Des 2023 – Des 2026</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Memulai Pemrograman Dengan Python</div><div class="cert-source">Dicoding · Jun 2022 – Jun 2025</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Belajar Dasar Visualisasi Data</div><div class="cert-source">Dicoding · Jun 2022 – Jun 2025</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Belajar Membuat Front-end Web untuk Pemula</div><div class="cert-source">Dicoding · Jul 2021 – Jul 2024</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Data Analytics</div><div class="cert-source">RevoU · Nov 2022</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">SQL Fundamentals</div><div class="cert-source">Sololearn · Feb 2020</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Java Fundamentals & Foundations</div><div class="cert-source">Oracle Academy · Jan–Feb 2020</div></div></div>
+    <div class="cert-item"><span class="cert-icon">✦</span><div><div class="cert-name">Database Foundations</div><div class="cert-source">Oracle Academy · Feb 2020</div></div></div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:3rem; padding-bottom:6rem;">
+  <div class="contact-section">
+    <div class="section-label" style="justify-content:center; color:rgba(255,255,255,0.4);">Hubungi Saya</div>
+    <h2>Mari Berkolaborasi</h2>
+    <p>Saya terbuka terhadap peluang baru dan siap berkontribusi secara profesional. Jangan ragu untuk menghubungi saya!</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:yodialwiono13@gmail.com">📧 yodialwiono13@gmail.com</a>
+      <a class="contact-link" href="https://linkedin.com/in/yodi13" target="_blank">💼 linkedin.com/in/yodi13</a>
+      <a class="contact-link" href="https://github.com/okyodiya" target="_blank">🐙 github.com/okyodiya</a>
+      <a class="contact-link" href="tel:+62895601176413">📱 +62 895 6011 76413</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Yodi Wicahyo Alwiono · Kota Malang, Indonesia
+</footer>
+
+</body>
+</html>
